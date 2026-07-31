@@ -53,7 +53,7 @@ class Member:
             print(f"{self.name} is already booked into {session.name}.")
             return False
         if len(session.participants) >= session.max_capacity():
-            print(f"Sorry, {session.name} isfull.")
+            print(f"Sorry, {session.name} is full.")
             return False
         session.participants.append(self)
         self.bookings.append(session)
@@ -75,7 +75,7 @@ class Member:
             return
         print(f"{self.name}'s bookings:")
         for session in self.bookings:
-            print(f"-{session.name}")
+            print(f"- {session.name}")
 class Gym:
     total_bookings = 0
     def __init__(self):
@@ -114,7 +114,7 @@ class Gym:
             results = [s for s in results if s.trainer.lower() == kwargs["trainer"].lower()]
         if "session_type" in kwargs:
             results = [s for s in results if type(s).__name__ == kwargs["session_type"]]
-            return results
+        return results
     def statistics(self):
         total_sessions = len(self.sessions)
         total_bookings = Gym.total_bookings
@@ -172,7 +172,7 @@ if __name__ == "__main__":
     gym = Gym()
 
     while True:
-        print("\n========== FitZone Gym===========")
+        print("\n========== FitZone Gym ==========")
         print("1. Register Member")
         print("2. Add Group Class")
         print("3. Add Personal Training")
